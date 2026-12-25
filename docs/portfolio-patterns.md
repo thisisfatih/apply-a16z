@@ -1,7 +1,8 @@
 # a16z Speedrun Portfolio: Patterns and Examples
 
-> Research from 250+ funded companies across SR001–SR006 (2023–2026).
-> Not updated for SR007/SR008. Current cohort mix is in `a16z-speedrun-criteria.md`. Where this file conflicts with it, that file wins.
+> Research from 250+ funded companies across SR001–SR008 (2023–2026).
+> For official current cohort status and criteria, `a16z-speedrun-criteria.md` is authoritative.
+> For accepted vs. rejected failure patterns and partner tips, see `accepted-vs-rejected.md`.
 > Use these patterns to calibrate application framing and traction benchmarks.
 
 ---
@@ -14,8 +15,9 @@
 | SR002 | 2024 | ~45 | Gaming + AI creative | 49% AI-tagged |
 | SR003 | 2024 | ~50 | AI entertainment | LA cohort |
 | SR004 | 2025 | 42 | AI tools + gaming | 6,000 applications |
-| SR005 | 2025 | 58 | Broad AI | 87% AI-tagged; $1M per company |
+| SR005 | 2025 | 58 | Broad AI | 87% AI-tagged; $1M per company; ~30% reapplicants |
 | SR006 | 2026 | 60 | B2B vertical AI | 19,000+ applications; <0.4% acceptance |
+| SR007–SR008 | 2026 | 70–80 each | AI-native + Robotics/Hardware + Biohealth + American Dynamism | 60,000+ combined applications; SR008: Robotics/Hardware 15% (vs 9% SR007), Biohealth 12% (vs 4%), Solo founders 13% (vs 5%) |
 
 ---
 

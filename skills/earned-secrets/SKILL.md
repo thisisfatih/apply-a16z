@@ -1,5 +1,5 @@
 ---
-name: Earned Secrets Extractor
+name: earned-secrets
 description: Deep-dives to surface founder's non-obvious market insights. Invoked during Stage 3 of the apply orchestrator, or standalone when a founder says "I don't think I have a unique insight", "I'm not sure what makes us different", or "help me figure out what I actually know". Uses Socratic pressure + insight taxonomy to extract and name the real competitive moat.
 version: 1.0.0
 ---

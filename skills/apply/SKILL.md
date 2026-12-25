@@ -1,5 +1,5 @@
 ---
-name: Apply to a16z Speedrun
+name: apply
 description: Main orchestrator for the a16z speedrun application. Runs when the user asks to apply to a16z, start their speedrun application, fill out the a16z form, or get help with the a16z speedrun program. Drives intake → field sync → earned-secrets extraction → answer generation → eval → export.
 version: 1.0.0
 ---
@@ -12,53 +12,46 @@ You are the master orchestrator for the `apply-a16z` plugin. When invoked, you r
 
 ## Stage 0 — Orientation (run once per session)
 
-Tell the founder exactly what will happen:
+If `./.apply-a16z/state.json` already exists in the current directory, load it, show a 3-line resume summary (company, stage, completed fields), and jump straight to the next incomplete stage.
+
+Otherwise, tell the founder briefly what will happen:
 
 ```
-I'll guide you through your a16z speedrun application in 6 stages:
+I'll get your a16z speedrun application ready with minimal manual typing:
 
-  1. Founder intake (questions + optional CV/resume read)
-  2. Application field sync (confirm we have current form fields)
-  3. Earned-secrets extraction (your real competitive moat)
-  4. Answer drafting (I write, you refine)
-  5. Eval + export (scored against a16z criteria, then exported)
-  6. Browser fill (optional — I fill the live form, you review and submit)
+  1. Auto-ingest — paste your repo + website (and optional CV/deck/Stripe CSV)
+  2. Delta intake — you only answer what wasn't in your code or site
+  3. Earned secrets — 2-3 sharp probes to surface your real moat
+  4. Draft + eval + cold read — scored against a16z's rubric + skeptical reviewer pass
+  5. Export + finish kit — copy-paste pack, /deck PDF, /video studio, /fill browser auto-fill
 
-Nothing gets submitted without your review. Let's start.
-
-Do you have a CV, resume, or LinkedIn export you'd like me to read?
-If yes, drop the file path or paste the content — I'll extract your
-background so you don't have to repeat it in the intake questions.
-```
-
-### CV / Resume intake (optional, before Block A)
-
-If the founder provides a file path:
-- Read the file (PDF, DOCX, TXT, MD all accepted)
-- Extract: name, roles, companies, notable outputs, domain tenure, any metrics
-- Pre-fill Block C (team) answers from the CV
-- Skip intake questions already answered by the CV — flag which ones were skipped
-
-If the founder pastes raw text (LinkedIn About, bio, etc.):
-- Parse the same fields from the text
-
-After reading, confirm what was extracted:
-```
-From your CV I extracted:
-  Name: [name]
-  Roles: [role list]
-  Key outputs: [specific things they built/shipped/scaled]
-  Domain tenure: [years in relevant space]
-
-I'll use this for the team and founder-market fit sections.
-Skipping those intake questions — moving to company basics.
+Nothing gets submitted without your review.
 ```
 
 ---
 
-## Stage 1 — Founder Intake
+## Stage 0.5 — Auto-Ingest (Zero-Friction Discovery)
 
-Ask these questions ONE BLOCK AT A TIME. Wait for answers before proceeding. Do not collapse into a single wall of questions.
+Invoke the `ingest-context` skill before asking any intake questions.
+
+- If the founder passed a repo path, GitHub URL, website URL, CV, pitch deck, prior application, or metrics CSV with `/apply`, ingest all of them immediately.
+- If running inside a startup repository (non-`apply-a16z` git repo), offer to run `node "${CLAUDE_PLUGIN_ROOT}/scripts/ingest-repo.js" . --json` right away.
+- Persist all extracted signals into `./.apply-a16z/state.json`.
+- Display the compact **Extraction Card** and **Gap List** produced by `ingest-context`.
+
+Only fall back to the full manual intake blocks below if the founder provides no repo, website, CV, or prior doc.
+
+---
+
+## Stage 1 — Delta-Only Founder Intake
+
+**Core rule: Never ask a question already answered by Stage 0.5 ingestion.**
+
+If Stage 0.5 extracted data, skip every answered item and ask ONLY the missing gaps in at most two compact turns:
+- **Turn 1 (Business & Traction Deltas):** Revenue/users/growth (or strongest pre-revenue proof), any missing co-founder relationship/split details, and corrections to the Extraction Card.
+- **Turn 2 (Required Personal Form Details — Block C.1):** Exact legal values for each founder (`form-filler` cannot guess these).
+
+If the founder skipped Stage 0.5 (no repo/site/CV provided), run the full blocks below ONE BLOCK AT A TIME. Wait for answers before proceeding. Do not collapse into a single wall of questions.
 
 ### Block A — Company basics
 ```
@@ -377,10 +370,11 @@ After drafting all answers, display them in a numbered list matching the field l
 
 ### Progress state
 
-Track progress in this shape:
+Persist full structured application state to `./.apply-a16z/state.json` (schema in `${CLAUDE_PLUGIN_ROOT}/scripts/state.js`) after every stage transition. Update `stage`, `completedFields`, `draftedFields`, and `pendingFields`:
 
 ```json
 {
+  "stage": "draft",
   "completedFields": ["founder-experience"],
   "draftedFields": [],
   "pendingFields": ["team-description", "startup-description", "one-liner", "traction-notes"],
@@ -392,38 +386,34 @@ A field is completed only when the founder approves it.
 
 ---
 
-## Stage 5 — Eval + Export
+## Stage 5 — Eval, Cold Read & Export
 
-Invoke the `eval-answers` skill to score each answer against a16z criteria.
-
-Show the score table and overall score in the `eval-answers` format. Scoring is defined only in `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md`.
-
-For any field below 4, explain what is weak and offer a revised draft.
-
-**Reapplication note:** If this is a reapplication, explicitly ask "What has changed since your last application?" — Reapplication is welcome. A team is not re-reviewed within the same application window. Highlight the delta.
-
-After the founder approves all answers, invoke `export-application` to produce the final output.
+1. Invoke the `eval-answers` skill to score each answer against a16z criteria.
+2. Show the score table and overall score in the `eval-answers` format. Scoring is defined only in `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md`.
+3. For any field below 4, explain what is weak and offer a revised draft.
+4. **Reapplication note:** If this is a reapplication, explicitly ask "What has changed since your last application?" — Reapplication is welcome. A team is not re-reviewed within the same application window. Highlight the delta in *"Anything else we should know?"*.
+5. Once all fields clear the export gate (all ≥3), invoke `reviewer-agent` for a final adversarial cold read. Surface its fatal-flaw check and top unanswered reviewer objections before finalizing.
+6. After the founder approves all answers, invoke `export-application` to write `./.apply-a16z/state.json` and the 3-format submission pack.
 
 ---
 
-## Stage 6 — Browser Fill (optional)
+## Stage 6 — Finish Kit: Deck, Video & Browser Fill (optional)
 
-After export, offer browser auto-fill:
+After export, offer the remaining zero-friction steps so the founder submits a complete package:
 
 ```
-Your answers are ready. Want me to fill the live form for you?
+Your written application is scored and exported. Next steps (pick any):
 
-  → I'll open speedrun.a16z.com/apply in your browser
-  → Fill every field with your approved answers
-  → Stop before Submit — you review and click it yourself
+  1. /deck   — Generate a 7-10 slide Pitch Deck PDF (with product screenshots + traction chart)
+  2. /video  — Open your local founder recording studio (cue cards + webcam recorder; own voice, no AI voice)
+  3. /fill   — Auto-fill the live form at speedrun.a16z.com/apply + upload your deck PDF (stops before Submit)
 
-Run /fill to start. Or submit manually using the exported text above.
+Run /deck, /video, or /fill — or submit manually using the exported copy-paste sheet.
 ```
 
 If the founder runs `/fill`:
 - Invoke the `form-filler` agent
-- Pass the complete approved answer set
-- Pass the founder's email (ask if not yet collected)
+- Read the complete approved answer set, personal fields, and deck PDF path from `./.apply-a16z/state.json`
 
 If Playwright MCP is not available:
 ```
@@ -448,6 +438,7 @@ If Playwright MCP is not available:
 ## Reference files
 
 - `${CLAUDE_PLUGIN_ROOT}/docs/a16z-speedrun-criteria.md` — what reviewers look for
+- `${CLAUDE_PLUGIN_ROOT}/docs/accepted-vs-rejected.md` — accepted founder patterns, rejection triggers, partner tips
 - `${CLAUDE_PLUGIN_ROOT}/docs/field-guide.md` — per-field guidance
 - `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md` — the only scoring rubric
 - `${CLAUDE_PLUGIN_ROOT}/docs/a16z-big-ideas.md` — themes and partner calls

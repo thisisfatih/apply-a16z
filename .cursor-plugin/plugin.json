@@ -1,0 +1,19 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "apply-a16z",
+  "displayName": "apply-a16z — a16z Speedrun Application Toolkit",
+  "description": "Zero-friction a16z speedrun application toolkit — auto-ingest repo & website, delta intake, rubric scoring, pitch deck PDF, local founder video studio, and browser auto-fill.",
+  "version": "0.11.0",
+  "author": {
+    "name": "apply-a16z contributors"
+  },
+  "homepage": "https://github.com/thisisfatih/apply-a16z",
+  "repository": "https://github.com/thisisfatih/apply-a16z",
+  "license": "MIT",
+  "category": "productivity",
+  "keywords": ["a16z", "speedrun", "startup", "fundraising", "application", "vc"],
+  "rules": "./.cursor/rules/",
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "commands": "./commands/"
+}

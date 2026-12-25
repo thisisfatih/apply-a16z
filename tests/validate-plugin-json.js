@@ -1,6 +1,7 @@
 /**
  * validate-plugin-json.js
- * Asserts plugin.json exists, is valid JSON, and contains required fields.
+ * Validates all platform plugin manifests (Claude Code, Cursor, Codex,
+ * Antigravity, GitHub Copilot, and package.json) and ensures versions stay in sync.
  */
 
 'use strict';
@@ -9,11 +10,24 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-// Plugin manifest lives in .claude-plugin/ per Claude Code plugin spec
-const PLUGIN_PATH = path.join(ROOT, '.claude-plugin', 'plugin.json');
 
-// "skills" is optional — plugin may register skills via commands/ or agents/ dirs
-const REQUIRED_FIELDS = ['name', 'version', 'description'];
+const JSON_MANIFESTS = [
+  { rel: '.claude-plugin/plugin.json', required: ['name', 'version', 'description'] },
+  { rel: 'plugin.json', required: ['name', 'version', 'description'] },
+  { rel: '.cursor-plugin/plugin.json', required: ['name', 'version', 'description', 'rules', 'skills'] },
+  { rel: '.codex-plugin/plugin.json', required: ['name', 'version', 'description', 'skills'] },
+  { rel: '.antigravity-plugin/plugin.json', required: ['name', 'version', 'description'] },
+  { rel: 'package.json', required: ['name', 'version', 'description', 'bin'] },
+];
+
+const REQUIRED_FILES = [
+  'AGENTS.md',
+  'hooks.json',
+  'rules/AGENTS.md',
+  '.cursor/rules/apply-a16z.mdc',
+  '.github/copilot-instructions.md',
+  '.github/agents/apply-a16z.agent.md',
+];
 
 let errors = 0;
 
@@ -22,42 +36,88 @@ function fail(msg) {
   errors++;
 }
 
-// 1. File exists
-if (!fs.existsSync(PLUGIN_PATH)) {
-  fail('plugin.json not found');
-  process.exit(1);
-}
+const versions = new Map();
 
-// 2. Valid JSON
-let plugin;
-try {
-  plugin = JSON.parse(fs.readFileSync(PLUGIN_PATH, 'utf8'));
-} catch (e) {
-  fail(`plugin.json is not valid JSON: ${e.message}`);
-  process.exit(1);
-}
+for (const item of JSON_MANIFESTS) {
+  const fullPath = path.join(ROOT, item.rel);
+  if (!fs.existsSync(fullPath)) {
+    fail(`${item.rel} not found`);
+    continue;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+  } catch (e) {
+    fail(`${item.rel} is not valid JSON: ${e.message}`);
+    continue;
+  }
 
-// 3. Required top-level fields
-for (const field of REQUIRED_FIELDS) {
-  if (plugin[field] === undefined) {
-    fail(`plugin.json missing required field: "${field}"`);
+  for (const field of item.required) {
+    if (parsed[field] === undefined || parsed[field] === '') {
+      fail(`${item.rel} missing required field: "${field}"`);
+    }
+  }
+
+  if (parsed.version) {
+    if (!/^\d+\.\d+\.\d+/.test(parsed.version)) {
+      fail(`${item.rel} version "${parsed.version}" does not look like semver`);
+    } else {
+      versions.set(item.rel, parsed.version);
+    }
   }
 }
 
-// 4. Version follows semver-ish (x.y.z)
-if (plugin.version && !/^\d+\.\d+\.\d+/.test(plugin.version)) {
-  fail(`plugin.json version "${plugin.version}" does not look like semver`);
+// Marketplace manifest check
+const mktPath = path.join(ROOT, '.claude-plugin', 'marketplace.json');
+if (fs.existsSync(mktPath)) {
+  try {
+    const mkt = JSON.parse(fs.readFileSync(mktPath, 'utf8'));
+    const entry = mkt.plugins?.[0];
+    if (entry?.version) versions.set('.claude-plugin/marketplace.json', entry.version);
+  } catch (e) {
+    fail(`.claude-plugin/marketplace.json invalid JSON: ${e.message}`);
+  }
 }
 
-// 5. If skills field present, must be non-empty array
-if (plugin.skills !== undefined) {
-  if (!Array.isArray(plugin.skills) || plugin.skills.length === 0) {
-    fail('plugin.json "skills" must be a non-empty array when present');
+// README badge version check
+const readmePath = path.join(ROOT, 'README.md');
+if (fs.existsSync(readmePath)) {
+  const readme = fs.readFileSync(readmePath, 'utf8');
+  const m = readme.match(/version-(\d+\.\d+\.\d+)-green/);
+  if (!m) fail('README.md missing version badge');
+  else versions.set('README.md', m[1]);
+}
+
+// Verify all versions match
+const uniqueVersions = new Set(versions.values());
+if (uniqueVersions.size > 1) {
+  const detail = Array.from(versions.entries())
+    .map(([k, v]) => `${k}=${v}`)
+    .join(', ');
+  fail(`Version mismatch across manifests: ${detail}`);
+}
+
+// Verify root hooks.json is valid Antigravity schema JSON
+const agyHooksPath = path.join(ROOT, 'hooks.json');
+if (fs.existsSync(agyHooksPath)) {
+  try {
+    const h = JSON.parse(fs.readFileSync(agyHooksPath, 'utf8'));
+    if (!h['apply-a16z-session']?.SessionStart || !h['apply-a16z-session']?.Stop) {
+      fail('hooks.json missing apply-a16z-session SessionStart/Stop handlers');
+    }
+  } catch (e) {
+    fail(`hooks.json invalid JSON: ${e.message}`);
+  }
+}
+
+for (const rel of REQUIRED_FILES) {
+  if (!fs.existsSync(path.join(ROOT, rel))) {
+    fail(`Missing required platform file: ${rel}`);
   }
 }
 
 if (errors === 0) {
-  console.log('OK: plugin.json is valid');
+  console.log(`OK: all ${JSON_MANIFESTS.length} manifests and platform files are valid (v${Array.from(uniqueVersions)[0]})`);
 } else {
   process.exit(1);
 }

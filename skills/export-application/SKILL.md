@@ -1,5 +1,5 @@
 ---
-name: Export Application
+name: export-application
 description: Packages approved a16z speedrun application answers into submission-ready formats. Invoked after eval-answers confirms all fields pass threshold. Produces a Markdown review copy, a fill-ready plain-text file with field-by-field copy-paste blocks, and optionally a JSON record for version tracking.
 version: 1.0.0
 ---
@@ -49,9 +49,12 @@ Save to: `./a16z-copypaste-[company-slug]-[YYYY-MM-DD].txt`
 
 ---
 
-## Output 3 — Version Record (`a16z-application.json`)
+## Output 3 — Version Record & Canonical State (`a16z-application.json` + `./.apply-a16z/state.json`)
 
-For tracking across application iterations:
+Write TWO JSON files:
+
+1. **Canonical workspace state** at `./.apply-a16z/state.json` (matching `${CLAUDE_PLUGIN_ROOT}/scripts/state.js` schema) with ALL structured form fields (`company`, `founders[]` personal details + experience, `answers`, `earnedSecret`, `traction`, `funding`, `referral`, `scores`, `artifacts`, `stage: "export"`). This lets `/deck`, `/video`, and `/fill` run cleanly even in a brand-new session.
+2. **Version record** at `./a16z-application-[company-slug].json` (overwrite on re-export, bump version integer):
 ```json
 {
   "company": "[name]",
@@ -69,8 +72,6 @@ For tracking across application iterations:
 }
 ```
 
-Save to: `./a16z-application-[company-slug].json` (overwrite on re-export, bump version integer).
-
 ---
 
 ## Post-export checklist
@@ -81,6 +82,7 @@ Display after export:
 EXPORT COMPLETE
 
 Files written:
+  .apply-a16z/state.json                (canonical state for /deck, /video, /fill)
   a16z-application-[slug]-[date].md     (review copy)
   a16z-copypaste-[slug]-[date].txt      (paste into form)
   a16z-application-[slug].json          (version record)
@@ -89,8 +91,10 @@ BEFORE YOU SUBMIT:
   [ ] Read every answer out loud. Fix anything that sounds like marketing copy.
   [ ] Verify every number is accurate. Do not submit estimates as facts.
   [ ] Check character limits on each field against the live form.
-  [ ] Have one other person read the founder experience and startup description.
-  [ ] Record the optional video: founders on camera, own voice, talking points not script.
+  [ ] Check your public LinkedIn, GitHub, and X profiles — partners review them.
+  [ ] Run /deck if you want a generated 7-10 slide Pitch Deck PDF.
+  [ ] Run /video for your local cue-card webcam studio (founders on camera, own voice).
+  [ ] Run /fill to auto-fill speedrun.a16z.com/apply (stops before Submit).
 
 a16z reviews on a rolling basis. Submit now — do not wait for the "perfect" version.
 ```

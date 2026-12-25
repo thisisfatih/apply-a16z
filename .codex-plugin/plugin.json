@@ -1,0 +1,15 @@
+{
+  "name": "apply-a16z",
+  "version": "0.11.0",
+  "description": "Zero-friction a16z speedrun application toolkit — auto-ingest repo & website, delta intake, rubric scoring, pitch deck PDF, local founder video studio, and browser auto-fill.",
+  "author": {
+    "name": "apply-a16z contributors",
+    "url": "https://github.com/thisisfatih/apply-a16z"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "apply-a16z",
+    "shortDescription": "Zero-friction a16z speedrun application, deck, and video kit",
+    "longDescription": "Auto-ingests your startup repo, website, and optional metrics CSV, asks only missing deltas, drafts within exact a16z character limits, scores against the official rubric, generates a 16:9 Pitch Deck PDF, opens a local webcam cue-card studio, and auto-fills the live form."
+  }
+}
