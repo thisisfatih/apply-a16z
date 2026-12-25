@@ -6,6 +6,8 @@
 
 A zero-friction toolkit and agent plugin that helps founders write strong **a16z speedrun** applications — up to $1M in funding.
 
+> **Disclaimer:** This project is not affiliated with, endorsed by, or sponsored by Andreessen Horowitz (a16z) or a16z speedrun — just a founder trying to help other founders apply faster and better.
+
 ---
 
 ## What it does

@@ -4,6 +4,8 @@
 
 `apply-a16z` gets founders from raw repo + website URL to a submission-ready **a16z speedrun** application (up to $1M) with minimal manual typing.
 
+> Independent community project — not affiliated with or endorsed by Andreessen Horowitz (a16z) or a16z speedrun.
+
 ---
 
 ## Zero-Friction Workflow
