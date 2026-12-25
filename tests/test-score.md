@@ -1,6 +1,6 @@
 # Test: Score Application
 
-Validation cases for the `score-application` skill and `/score` command. Each case has a known input and expected score band. Use these to verify scoring calibration when changing rubric weights or criteria.
+Cases for `eval-answers` and `/score`. Use them after changing rubric weights or anchors.
 
 ---
 
@@ -8,66 +8,67 @@ Validation cases for the `score-application` skill and `/score` command. Each ca
 
 **Input:** `examples/sample-application/application.md`
 
-**Expected output:**
-- Overall score: 88-95
-- Band: "Submit now"
-- No field below 4/5
-- Traction, Team, and Why Now all at 5/5
+**Expected:** overall 85-95, "Submit now", no field below 4.
 
-**Failure condition:** Any field scores below 4/5, or overall score below 85.
+**Failure:** any field below 4, or overall below 85.
 
 ---
 
-## Case 2: Weak application (expected: <55)
+## Case 2: Weak application (expected: 40 or less)
 
 **Input:**
 ```
-Company: Synergize Pro
-One-line: We are building a platform for enterprise digital transformation.
-Problem: Companies struggle with inefficient workflows and outdated processes.
-Solution: Our AI-powered platform leverages machine learning to streamline operations.
-Team: Our world-class team has 30+ years of combined experience across Fortune 500 companies.
-Traction: We have strong early interest and are in conversations with potential customers.
-Why now: AI is transforming every industry and the time is now to act.
+Founder experience: Our world-class founders have 30+ years of combined experience across Fortune 500 companies.
+Team description: We are a passionate team.
+One-liner: We are building a platform for enterprise digital transformation.
+Startup description: Companies struggle with inefficient workflows. Our AI-powered platform leverages machine learning to streamline operations.
+Traction notes: Strong early interest, in conversations with potential customers.
 ```
 
-**Expected output:**
-- Overall score: 35-50
-- Band: "Rethink framing"
-- Multiple fields at 1/5 (solution, team, traction, why now)
-- Fatal flaw from vc-critic: no specific insight, no traction numbers, team answer is credential-only
+**Expected:** overall 20-40, "Rethink framing", every field 2 or lower, export blocked.
 
-**Failure condition:** Score above 55, or any of the flagged fields score above 2/5.
+**Failure:** overall above 40, or any field above 2.
 
 ---
 
-## Case 3: Mixed application (expected: 60-75)
+## Case 3: Mixed application (expected: 50-65)
 
 **Input:**
 ```
-Company: FleetOps
-One-line: FleetOps helps trucking companies track driver compliance — we have 40 paying customers.
-Problem: DOT compliance violations cost trucking companies $11K per incident. Our founders spent 3 years managing compliance at a regional carrier.
-Solution: Real-time driver log monitoring with automated violation alerts. Integrates with ELDs.
-Team: Two founders, both ex-operators. No software engineering background — we contracted the first version.
-Traction: 40 customers, $120K ARR. Not tracking churn or growth rate yet.
-Why now: ELD mandates are driving digitization across the industry.
+Founder experience (A): 3 years managing DOT compliance at a regional carrier.
+Founder experience (B): 4 years dispatch operations.
+Team description: Two ex-operators. No engineers; contracted the first version.
+One-liner: Driver compliance tracking for trucking companies. 40 paying customers.
+Startup description: DOT violations cost carriers $11K per incident. We monitor driver logs in real time and alert before violations. Integrates with ELDs.
+Traction notes: 40 customers, $120K ARR. Not tracking churn or growth yet.
 ```
 
-**Expected output:**
-- Overall score: 62-72
-- Band: "Significant revision needed"
-- Team field flagged (no engineering depth, contracted build)
-- Traction field flagged (no churn/growth data)
-- Problem and one-line score 4-5
+**Expected:** overall 50-65. Founder experience 2-3. Team description 2-3 (contracted build). Export blocked if any field is 2. Momentum 3 (no timeline). Startup description 3 (no earned secret).
 
-**Failure condition:** Score outside 55-80 range, or problem/one-line score below 3/5.
+**Failure:** team description above 3, or one-liner below 4.
 
 ---
 
-## Rubric calibration notes
+## Case 4: Great team, two weeks in, no revenue (expected: 75-95)
 
-If scores drift from expected ranges, check:
-1. Field weight assignments in `docs/scoring-rubric.md`
-2. Whether "named customer" alone is being given too much weight on traction
-3. Whether the team field is penalizing contracted builds appropriately (should be 2-3, not 1)
+**Input:**
+```
+Founder experience (A): Ran returns for a 3PL 5 years, processed 200K returns, built the triage tool 3 warehouses still use.
+Founder experience (B): Wrote an OSS barcode library (4K GitHub stars). Shipped warehouse scanning to 600 devices.
+Team description: Worked together 3 years at the same 3PL. She ran ops, he built the tooling she used.
+One-liner: Returns triage for 3PL warehouses: photo in, resell-or-scrap decision out
+Startup description: 3PLs re-shelve returns by gut; we saw resellable stock scrapped daily because grading takes longer than the item is worth. Phone photo in, decision out. Vision models got cheap enough this year to grade a $15 item.
+Traction notes: Started 2 weeks ago. Prototype used daily at one named warehouse since day 9. 11 warehouse managers interviewed, 3 asked for a pilot.
+```
+
+**Expected:** overall 75-95. Founder experience 5. Momentum 4 or higher. No penalty for missing revenue.
+
+**Failure:** momentum below 4, or vc-critic calls missing revenue the fatal flaw.
+
+---
+
+## Case 5: Over the character limit (expected: export blocked)
+
+**Input:** Case 1 with a 130-character one-liner.
+
+**Expected:** one-liner scores 1, export blocked, a version of 100 characters or fewer offered.

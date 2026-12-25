@@ -41,7 +41,7 @@ The `docs/field-guide.md` defines what each field is asking and common mistakes.
 2. Add a concrete before/after example — not just a description of the improvement.
 3. Verify no skills are hardcoding field behavior that conflicts with your change.
 
-If the a16z form adds a new field, add it to `docs/field-guide.md`, create a rubric entry in `docs/scoring-rubric.md`, and update the `totalFields` constant referenced in `skills/draft-application/SKILL.md`.
+If the a16z form adds a new field, add it to `docs/field-guide.md`, create a rubric entry in `docs/scoring-rubric.md`, and update the sample applications and `tests/`.
 
 ---
 

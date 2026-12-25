@@ -1,7 +1,7 @@
 # a16z Speedrun — What Reviewers Look For
 
-Reference document for all skills and agents. Synthesized from official a16z speedrun Substack, verbatim partner quotes, and accepted founder accounts.
-All quotes are direct — not paraphrased.
+Reference document for all skills and agents. Synthesized from the official speedrun FAQ, apply page, Substack, partner quotes, and accepted founder accounts.
+Text in quotation marks is direct. Checked 2026-12-25.
 
 ---
 
@@ -21,19 +21,27 @@ All quotes are direct — not paraphrased.
 
 Application status contact: sr-team@a16z.com
 
+Roles above were last checked 2026-07-26.
+
 ---
 
-## Priority Order — From Josh Lu Directly
+## Priority Order
 
-**"Traction is number one, two, and three. And then it's team. Then it's TAM."**
+**1. Team.** FAQ: "We spend most of our time on the team and bio section, so tell us who you are."
+Troy Kirwin (2026-10-07): "We probably spend 80% of our time looking at the team and bio section."
 
-This is the actual priority. Most founder preparation inverts this — too much time on product/TAM, too little on traction proof.
+**2. Slope.** FAQ: "Traction doesn't have to be a number. We're looking for momentum of any kind." Also "traction isn't required."
+Kenan Saleh (2026-10-07): "We're looking for the slope of the team."
+
+**3. Insight.** Speedrun (2026-10-28): "We want to know about your earned secrets" and "evidence that you know how to ship."
+
+Earlier, Joshua Lu said: "Traction is number one, two, and three. And then it's team. Then it's TAM." The 2026 pre-application guidance above is newer and official. Use it. Strong numbers still help a lot; missing numbers do not disqualify.
 
 ---
 
 ## The speedrun program in brief
 
-a16z speedrun awards up to $1M to early-stage founders building with AI. Applications are short-form. Decisions are fast. The bar is high: reviewers read hundreds of applications and move on in seconds if nothing stands out.
+a16z speedrun awards up to $1M to early-stage founders building with AI. Applications are short-form. Every application is read by a person. The bar is high: reviewers read hundreds of applications and move on in seconds if nothing stands out.
 
 ## What gets a human look
 
@@ -54,10 +62,11 @@ Not: AI is a big trend. Every application says that.
 A strong "why now" names a specific enabling factor: a model capability that just became available, a regulatory change, a distribution unlock, a cost threshold crossed.
 
 ### 3. What proof exists that this is working?
-Not: "early traction" or "positive feedback." Specifics only.
+Not: "early traction" or "positive feedback." Specifics only. Qualitative progress counts when it is dated and checkable.
 - "12 paying customers at $500/mo, 0 churned"
 - "4,200 waitlist signups, 23% week-over-week growth"
 - "Pilot with [Named Company], processing $2M in transactions"
+- "Started two weeks ago. Spoke to [A], [B], [C]. Prototype in [B]'s hands since Tuesday"
 
 ### 4. Is the market real, or real-sounding?
 Not: "$50B TAM." Bottom-up: "10,000 mid-market logistics companies, each paying $30K/yr = $300M addressable."
@@ -68,7 +77,7 @@ Not: "passion and hustle." The answer must be an unfair advantage — network, d
 ## What causes immediate passes
 
 - Generic problem descriptions that could apply to 50 companies
-- Traction numbers without denominators (signups with no retention, revenue, or growth rate)
+- Traction claims that cannot be checked (no dates, names, or denominators)
 - "Why us?" answered with time-spent-in-industry rather than what-was-built
 - No specific insight — the founder describes the problem space but reveals nothing they know that isn't public
 - AI-generated-sounding answers (polished surface, no substance underneath)
@@ -81,13 +90,19 @@ Strong: "We replace the 3-person vendor management team at mid-market logistics 
 
 Every answer should pass the "so what?" test. Read the draft. Ask "so what?" If you can't answer with a specific fact, the answer is weak.
 
-## Application field weights (a16z priority order)
+## Scoring weights
 
-1. Team / Why us — 25%
-2. What do you do / Problem / Solution — 25%
-3. Traction — 20%
-4. Business model — 15%
-5. Why now / Competition — 15%
+Defined only in `scoring-rubric.md`.
+
+## Video, deck, reapplying, solo founders
+
+**Video** (optional upload, new 2026-10-28). Speedrun: "It almost always helps." and "polish isn't what we're grading for." FAQ: "please speak to the camera yourselves rather than using an AI-generated voice." No length or format published. Kenan Saleh: "talking earnestly about what you're building."
+
+**Deck.** "Include visuals in the deck that cannot be properly conveyed in the application fields": traction charts, product visuals, competitive landscape, market mapping. "A deck should always have a team slide."
+
+**Reapplying.** "Yes, and please do." A team is not re-reviewed within the same application window. Show progress since last time.
+
+**Solo founders** are accepted. Speedrun generally prefers multiple founders with complementary skills.
 
 ---
 
@@ -159,20 +174,20 @@ Every answer should pass the "so what?" test. Read the draft. Ask "so what?" If 
 
 | Metric | Data |
 |---|---|
-| Applications for SR006 | 19,000+ |
+| Applications | 19,000+ for SR006; "More than 60,000 teams applied across SR007 and SR008" |
 | Acceptance rate | <0.4% |
-| Companies per cohort | 60–70 |
-| Total invested | $300M+ across 250+ companies |
-| Advancing to interview | ~10% of applicants |
-| Previously rejected then accepted | 30% of SR005 cohort |
-| Investment per company | Up to $1M ($500K upfront, 10% SAFE + $500K pro-rata) |
-| Partner credits | $8M+ across 250+ tools-providers |
-| Community | 600+ active founders (portfolio-wide) |
-| Program | 12 weeks, in-person SF |
-| Location signal | Reviewers expect founders to attend in person. If relocating to SF for the program, set build_location = San Francisco, CA, USA — not your current city. Stating a non-SF city signals you may not commit to the residency. |
+| Companies per cohort | 70-80 |
+| Investment | Up to $1M: $500K for 10% on a SAFE, up to $500K more in the next qualifying round ($2M+) within 18 months, subject to terms |
+| Credits | $10M+ from 200+ partners, unlock after investment is wired |
+| Program | In-person, San Francisco, twice a year |
+| Location signal | Founders attend in person. If relocating for the program, set build_location = San Francisco, CA, USA |
+| SR008 mix (vs SR007) | Robotics & Hardware 15% (9%), Biohealth 12% (4%), Solo founders 13% (5%) |
 
-## Cohort status (checked 2026-07-26)
+## Cohort status (checked 2026-12-25)
 
-- **SR007** (Summer/Fall, Jul 27–Oct 11 2026, SF) — applications closed May 17, 2026. Cohort is in the review/interview phase.
-- **SR008** (Winter/Spring, late Jan–Apr 2027, SF) — is the upcoming cohort. Per the official FAQ: "off-cycle submissions are automatically reviewed for the upcoming cohort" — the live apply form at speedrun.a16z.com/apply accepts rolling submissions now, and these feed SR008 review.
-- No changes found to the review team, priority order ("traction, team, TAM"), scoring dimensions, or forbidden-phrase guidance below — these appear stable across cohorts. Re-verify credits/contact figures again after SR008 kicks off in case they're refreshed for the new cohort.
+- **SR008** — applications closed November 1, 2026. Residency starts February 1, 2027. End date conflicts between sources (FAQ: April 18; apply page: April 16). Demo Day April 13.
+- **SR009** — the target for new applications. Starts late July 2027, Demo Day October 5, 2027. No deadline published. Do not state one.
+- Apply page: "If you apply after November 1, we'll consider you for the following residency. We review applications year-round."
+- Response time: FAQ says 4 to 6 weeks. Interview: FAQ says a short video pitch, a 15-minute interview, or both; older posts say 10 minutes.
+
+Sources: speedrun.a16z.com/faq, speedrun.a16z.com/apply, speedrun.substack.com (posts of 2026-10-07, 2026-10-28, 2026-12-17).

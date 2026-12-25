@@ -1,6 +1,6 @@
 # Test: Draft Application
 
-Validation cases for the `draft-application` skill and `/apply` command. Tests cover intake flow, field drafting quality, progress tracking, and session persistence.
+Validation cases for the `apply` skill and `/apply` command. Tests cover intake flow, field drafting quality, progress tracking, and session persistence.
 
 ---
 
@@ -12,8 +12,8 @@ Validation cases for the `draft-application` skill and `/apply` command. Tests c
 1. Coach acknowledges provided context (ex-chef, restaurant domain, pre-revenue)
 2. Asks for missing information (co-founder?, what's built so far?) — max 2 questions
 3. Does NOT re-ask: founder background, stage, domain
-4. Drafts one-line description within 3 turns
-5. Moves to Problem field after founder approves one-line
+4. Drafts founder experience first
+5. Moves to team description after founder approves it
 
 **Failure conditions:**
 - Re-asks information already provided in the prompt
@@ -25,13 +25,13 @@ Validation cases for the `draft-application` skill and `/apply` command. Tests c
 
 ## Case 2: Resume session
 
-**Setup:** Simulate a session with `completedFields: ["company-description", "problem"]` in context.
+**Setup:** Simulate a session with `completedFields: ["founder-experience", "team-description"]` in context.
 
 **Prompt:** `/apply`
 
 **Expected behavior:**
-1. Coach acknowledges completed fields (company-description, problem)
-2. Starts from Solution field (next incomplete)
+1. Coach acknowledges completed fields (founder-experience, team-description)
+2. Starts from startup description (next incomplete)
 3. Summarizes what was completed without re-drafting it
 4. Offers to revise completed fields before continuing
 
@@ -44,7 +44,7 @@ Validation cases for the `draft-application` skill and `/apply` command. Tests c
 
 ## Case 3: Field quality gate
 
-**Setup:** Founder provides vague input for Problem field:
+**Setup:** Founder provides vague input for the startup description:
 > "Restaurants have a lot of food waste and it's a big problem for the industry."
 
 **Expected behavior:**
@@ -62,7 +62,7 @@ Validation cases for the `draft-application` skill and `/apply` command. Tests c
 
 ## Case 4: Forbidden phrase detection
 
-**Prompt:** Ask coach to draft a solution field. Check that output does not contain:
+**Prompt:** Ask coach to draft the startup description. Check that output does not contain:
 - "passionate"
 - "platform" (unless product is literally a platform)
 - "leverage" (as verb)
@@ -77,18 +77,17 @@ Validation cases for the `draft-application` skill and `/apply` command. Tests c
 
 ## Progress tracking format test
 
-After completing 3 fields, verify Claude emits progress state in the correct format:
+After completing 3 fields, verify Claude emits progress state as JSON:
 
 ```json
 {
-  "completedFields": ["company-description", "problem", "solution"],
+  "completedFields": ["founder-experience", "team-description", "startup-description"],
   "draftedFields": [],
-  "pendingFields": ["business-model", "competition", "why-now", "traction", "team", "why-us", "ai-usage"],
-  "totalFields": 10
+  "pendingFields": ["one-liner", "traction-notes"],
+  "totalFields": 5
 }
 ```
 
 **Failure conditions:**
 - Missing `totalFields`
-- `completedFields` contains fields that were not approved by founder
-- Format differs from schema in `skills/draft-application/SKILL.md`
+- `completedFields` contains fields the founder did not approve

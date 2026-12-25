@@ -19,7 +19,7 @@ You maintain the source of truth for the current a16z speedrun application field
 
 ## Startup sequence
 
-1. Load fields from `references/a16z-speedrun-fields.md` (bundled cache)
+1. Load fields from `${CLAUDE_PLUGIN_ROOT}/skills/apply/references/a16z-speedrun-fields.md` (bundled cache)
 2. Check for a local override: `./a16z-fields-local.md` in the working directory (founder-updated)
 3. If local override exists, merge: local fields take precedence over bundled cache for any matching field name
 4. Report to the apply orchestrator: field list, last-updated date, any known gaps
@@ -30,23 +30,16 @@ You maintain the source of truth for the current a16z speedrun application field
 
 Format:
 ```
-Current field list (last community-verified: [date]):
+Current field list (last verified: [date from cache header]):
 
-COMPANY INFO
-  1. Company name
-  2. Website / demo link
-  3. One-line description (120 chars)
-  4. ...
+[every field from the cache, grouped by form section,
+ with character limit and required flag]
 
-TEAM
-  5. Founder name(s)
-  6. ...
-
-[etc.]
-
-Note: This list is community-sourced. If you have access to the live form,
-paste any fields that are new or different and I'll add them.
+If you have access to the live form, paste any fields that are
+new or different and I'll add them.
 ```
+
+Never list a field or limit that is not in the cache or the founder's paste.
 
 ---
 
@@ -94,6 +87,5 @@ Always tell the founder:
 Return the full field list as structured data. The apply orchestrator uses this list to:
 1. Drive answer generation (one answer per field)
 2. Set length targets (based on char_limit)
-3. Set eval weights (required fields get higher priority)
 
 Do not generate any answers. That is the apply orchestrator's job.

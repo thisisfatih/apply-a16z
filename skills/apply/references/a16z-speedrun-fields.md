@@ -1,8 +1,8 @@
 # a16z Speedrun Application Fields
 # Last verified: 2026-07-26 via live form at speedrun.a16z.com/apply/form (DOM snapshot, all sections expanded,
 # founder cleared the email+reCAPTCHA gate manually and handed control back for automation)
-# SR007 closed May 17, 2026 (Summer/Fall cohort: July 27–Oct 11, 2026, now in review).
-# SR008 (late Jan–Apr 2027, SF) is the upcoming cohort — this snapshot is the live SR008-era form.
+# SR008 closed Nov 1, 2026. New applications go to SR009 (starts late July 2027).
+# Added since the snapshot, NOT verified in the DOM: optional video upload (announced 2026-10-28).
 #
 # BREAKING CHANGE vs prior cache (was dated 2026-04-26, SR007): limits are CHARACTER-based, shown in the
 # UI as live "X / N" counters — not word-based. Every "100 words" / "10 WORDS" rule in older plugin docs
@@ -93,6 +93,12 @@ CAPTCHA is cleared and the founder confirms the form is open.
 
 ---
 
+## Video upload (optional, announced 2026-10-28, UNVERIFIED)
+
+Position, label, format and length unknown. Founder records and uploads it.
+
+---
+
 ## Section 3: Additional Information (all optional, collapsed by default — click to expand)
 
 ### Pitch Deck (PDF)
@@ -168,7 +174,6 @@ Commonly assumed to exist — they don't:
 - Market size / TAM field
 - Business model field
 - Revenue model field
-- Video pitch / Loom link field
 - "What have you built" field (separate from Startup Description)
 - Traction narrative field (only structured numbers + a 1000-character notes field)
 

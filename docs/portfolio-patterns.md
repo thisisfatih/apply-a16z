@@ -1,6 +1,7 @@
 # a16z Speedrun Portfolio: Patterns and Examples
 
 > Research from 250+ funded companies across SR001–SR006 (2023–2026).
+> Not updated for SR007/SR008. Current cohort mix is in `a16z-speedrun-criteria.md`. Where this file conflicts with it, that file wins.
 > Use these patterns to calibrate application framing and traction benchmarks.
 
 ---
@@ -90,7 +91,7 @@ Examples of strong cofounder combinations:
 
 - **Sitch (SR004):** Applied with only a slide deck. No product. Accepted based on founder fit + vision clarity.
 
-**However:** This is the exception. Strong traction is the dominant signal. Pre-product applications require exceptional team narrative.
+**However:** This is the exception. Team is the dominant signal; momentum need not be revenue. Pre-product applications require exceptional team narrative.
 
 ---
 

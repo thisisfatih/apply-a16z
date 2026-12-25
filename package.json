@@ -1,6 +1,6 @@
 {
   "name": "apply-a16z",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "description": "Claude Code plugin — helps founders write a16z speedrun applications",
   "license": "MIT",
   "private": false,

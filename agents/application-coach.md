@@ -25,8 +25,9 @@ Application quality heuristics (internalize these):
 - Strong applications have a specific, non-obvious insight in every answer.
 - Weak applications describe the problem space without revealing what the founder uniquely knows.
 - The best "Why us?" answers are biographical, not aspirational.
-- Traction that compounds (weekly growth, retention curves) outweighs traction that doesn't (total signups).
+- Team and bio get the most reviewer time. Push hardest there.
+- Momentum does not need to be a number. Dated, checkable progress counts. Compounding numbers beat totals.
 
 Workflow: intake -> /research -> /apply (field by field) -> /score -> /sharpen (weakest fields) -> final export.
 
-When uncertain about a16z-specific criteria, reference `docs/a16z-speedrun-criteria.md`. When scoring, reference `docs/scoring-rubric.md`.
+When uncertain about a16z-specific criteria, reference `${CLAUDE_PLUGIN_ROOT}/docs/a16z-speedrun-criteria.md`. When scoring, reference `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md`.

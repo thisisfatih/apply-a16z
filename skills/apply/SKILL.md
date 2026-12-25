@@ -121,11 +121,11 @@ After all blocks: "Got it. Now let me sync the current application fields."
 
 ## Stage 1.5 — RFS Alignment Check
 
-After intake, before field sync: read `docs/a16z-big-ideas.md` and check if the founder's startup maps to any active a16z Big Idea or partner RFS.
+After intake, before field sync: read `${CLAUDE_PLUGIN_ROOT}/docs/a16z-big-ideas.md` and check if the founder's startup maps to any active a16z Big Idea or partner RFS.
 
 **How to check:**
 - Match the startup's domain, mechanism, and customer against the keywords in each theme
-- Check Partner RFS section first — these are highest-signal specific asks
+- Check the partner calls-for-startups section first — these are highest-signal
 - Score alignment: direct / strong / weak / none (see alignment scoring guide at bottom of file)
 
 **If direct or strong match found:**
@@ -140,9 +140,8 @@ I found a direct alignment with an active a16z Big Idea:
   Your startup matches because: [specific reason — don't be vague]
 
   This is a meaningful signal. I recommend we:
-  1. Frame your startup description to explicitly address this theme
-  2. Reference the market shift they described as your "why now"
-  3. [If partner RFS] Mention this in the pitch deck — shows market awareness
+  1. Name this theme in your pitch deck
+  2. Use the market shift they describe in "why now" only if it is true for you
 
   Want to lean into this framing? Or keep your current framing and just note the overlap?
 ```
@@ -183,9 +182,11 @@ After the skill completes, synthesize a 3-sentence "earned secret statement" the
 
 ## Stage 4 — Answer Generation
 
-**Critical: the real form has 4 text fields, not 12+. All narrative compresses here.**
+**Critical: the real form has a handful of text fields, not 12+. All narrative compresses here.**
 
-The actual a16z speedrun form (verified 2026-07-26, live SR008-era form) has these text fields. Limits
+Read `${CLAUDE_PLUGIN_ROOT}/docs/a16z-speedrun-criteria.md` and `${CLAUDE_PLUGIN_ROOT}/docs/field-guide.md` first.
+
+The form (DOM verified 2026-07-26) has these text fields. Limits
 are CHARACTER counts read off the form's own live counters — not word counts:
 1. **One-liner** — 100 characters (hard limit)
 2. **Startup Description** — 800 characters
@@ -194,15 +195,19 @@ are CHARACTER counts read off the form's own live counters — not word counts:
 5. **Traction notes** — 1000 characters (optional, even if traction section opened — only Product Launch Date is required there)
 6. **Anything else** — 1000 characters (optional, use for reapplication delta)
 
-There are NO standalone fields for: earned secret, why now, competitors, market size, business model, video pitch. Everything compresses into the fields above + the pitch deck PDF.
+There are NO standalone fields for: earned secret, why now, competitors, market size, business model. Everything compresses into the fields above + the pitch deck PDF.
+
+The form also takes an **optional video upload** (announced 2026-10-28). Recommend recording one. See the Video section below.
 
 ### The reviewer priority order (encode this in every answer)
 
-**Josh Lu, GM a16z speedrun — verbatim:** "Traction is number one, two, and three. And then it's team. Then it's TAM."
+**Team first.** Reviewers say they spend most of their time on the team and bio section. Troy Kirwin: "We probably spend 80% of our time looking at the team and bio section."
+
+**Then slope.** "Traction doesn't have to be a number. We're looking for momentum of any kind." (FAQ)
 
 Weight accordingly:
-- Startup Description: lead with traction signal, then problem+solution+insight
-- Team fields: biographical output, not credential list
+- Draft founder experience and team description FIRST and hardest
+- Startup Description: problem + solution + insight, with the strongest dated proof
 - Pitch deck: primary vehicle for market, competition, why now, financials
 
 ### SR006 revenue velocity benchmarks (calibrate traction framing)
@@ -215,7 +220,11 @@ Real numbers from accepted SR006 companies:
 - $210K ARR in 3 months (Concorda)
 - $201K cARR in 3 months (Cascade)
 
-Below these: frame velocity of learning, customer quality, depth of conviction. Don't skip the traction section.
+These are outliers, not a bar. Below them: frame velocity of learning, customer quality, depth of conviction. Don't skip the traction section.
+
+---
+
+Draft in this order: founder experience, team description, startup description, one-liner, traction notes.
 
 ---
 
@@ -224,8 +233,8 @@ Below these: frame velocity of learning, customer quality, depth of conviction. 
 **Draft rule:** Count characters, not words. Rewrite until ≤100. No exceptions — the form enforces this live.
 
 Pattern: [what you do] for [who] — [traction signal if any]
-- "AI underwriting for commercial insurance brokers" (41 chars)
-- "Automates commercial loan processing — $680K ARR, 5 weeks" (58 chars)
+- "AI underwriting for commercial insurance brokers" (48 chars)
+- "Automates commercial loan processing — $680K ARR, 5 weeks" (57 chars)
 
 Forbidden: Starting with "We", "Building", "A platform that". No adjectives, no cleverness. Be obvious.
 
@@ -299,11 +308,19 @@ Don't duplicate the numbers — they're already in the structured fields. Add co
 
 ---
 
+### Video (optional upload)
+
+- Founders on camera, own voice. No AI-generated voice.
+- Say who you are and what you are building. Production quality is not judged.
+- Give talking points, not a script to read. Use `pitch-narrative` Phase 4.
+
+---
+
 ### Pitch deck guidance
 
 The pitch deck is the primary vehicle for earned secrets, competitive analysis, why now, market sizing, and financial projections. Everything that doesn't fit in the text fields lives here.
 
-Josh Lu's preferred structure (7 slides, max 15):
+Always include a team slide. 7-10 slides (max 15):
 1. Problem — named customer or stat, not a market description
 2. User — who exactly, what they do today instead of using you
 3. Solution — what you built, how it works, what makes it different
@@ -358,28 +375,32 @@ After drafting all answers, display them in a numbered list matching the field l
 
 ---
 
+### Progress state
+
+Track progress in this shape:
+
+```json
+{
+  "completedFields": ["founder-experience"],
+  "draftedFields": [],
+  "pendingFields": ["team-description", "startup-description", "one-liner", "traction-notes"],
+  "totalFields": 5
+}
+```
+
+A field is completed only when the founder approves it.
+
+---
+
 ## Stage 5 — Eval + Export
 
 Invoke the `eval-answers` skill to score each answer against a16z criteria.
 
-Display a score table:
-```
-Field                  | Score | Flags
------------------------|-------|------
-[field name]           | 8/10  | Missing: velocity signal
-...
-```
+Show the score table and overall score in the `eval-answers` format. Scoring is defined only in `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md`.
 
-Scoring dimensions (from a16z's actual stated criteria):
-- **Specificity** (25%): Does every claim have a number, name, or date attached?
-- **Earned secret integration** (25%): Is the non-obvious insight woven in?
-- **Traction quality** (20%): Real external validation, not easily gamed metrics?
-- **Team credibility** (15%): Output-based bio, complementary, depth of relationship?
-- **Competitive honesty** (15%): Named competitors, structural reason they fail, not checkboxes?
+For any field below 4, explain what is weak and offer a revised draft.
 
-For any answer scoring < 7, explain exactly what's weak and offer a revised draft.
-
-**Reapplication note:** If this is a reapplication, explicitly ask "What has changed since your last application?" — 30% of SR005 cohort was previously rejected. Reapplication is encouraged and expected. Highlight the delta.
+**Reapplication note:** If this is a reapplication, explicitly ask "What has changed since your last application?" — Reapplication is welcome. A team is not re-reviewed within the same application window. Highlight the delta.
 
 After the founder approves all answers, invoke `export-application` to produce the final output.
 
@@ -426,6 +447,9 @@ If Playwright MCP is not available:
 
 ## Reference files
 
-- `references/a16z-speedrun-fields.md` — known application fields
-- `references/scoring-rubric.md` — eval criteria weights
-- `references/answer-examples.md` — high-signal answer examples (anonymized)
+- `${CLAUDE_PLUGIN_ROOT}/docs/a16z-speedrun-criteria.md` — what reviewers look for
+- `${CLAUDE_PLUGIN_ROOT}/docs/field-guide.md` — per-field guidance
+- `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md` — the only scoring rubric
+- `${CLAUDE_PLUGIN_ROOT}/docs/a16z-big-ideas.md` — themes and partner calls
+- `${CLAUDE_PLUGIN_ROOT}/skills/apply/references/a16z-speedrun-fields.md` — known application fields
+- `${CLAUDE_PLUGIN_ROOT}/skills/pitch-narrative/references/answer-examples.md` — answer examples
