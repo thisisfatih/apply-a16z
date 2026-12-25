@@ -1,5 +1,5 @@
 ---
-name: Pitch Narrative
+name: pitch-narrative
 description: Crafts the founder's pitch narrative and earned-secrets framing for the a16z speedrun application. Invoked when drafting the "why you, why now" story, the founder's unique insight, the video talking points, or any narrative-heavy application fields. Runs a Socratic interview to surface the real story, then structures it into a16z-resonant framing.
 version: 1.0.0
 ---

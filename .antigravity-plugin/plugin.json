@@ -1,0 +1,11 @@
+{
+  "name": "apply-a16z",
+  "version": "0.11.0",
+  "description": "Zero-friction a16z speedrun application toolkit — auto-ingest repo & website, delta intake, rubric scoring, pitch deck PDF, local founder video studio, and browser auto-fill.",
+  "author": {
+    "name": "apply-a16z contributors",
+    "url": "https://github.com/thisisfatih/apply-a16z"
+  },
+  "homepage": "https://github.com/thisisfatih/apply-a16z",
+  "repository": "https://github.com/thisisfatih/apply-a16z"
+}

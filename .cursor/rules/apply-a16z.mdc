@@ -1,0 +1,32 @@
+---
+description: "Run the zero-friction a16z speedrun application workflow (auto-ingest repo & website, delta intake, earned secrets, rubric scoring, Pitch Deck PDF, local founder video studio, and browser form fill) whenever the user asks to apply to a16z speedrun or work on their speedrun application, deck, or pitch video."
+alwaysApply: false
+---
+
+# apply-a16z — Cursor Rule
+
+When the user asks to apply to **a16z speedrun** (or score, sharpen, build a deck, or record a video for it), follow the zero-friction pipeline below and store canonical state in `./.apply-a16z/state.json`.
+
+> **Path note:** Skills and agents reference `${CLAUDE_PLUGIN_ROOT}` for Claude Code compatibility. In Cursor, resolve paths relative to the installed `apply-a16z` plugin/repo root (or run `npx apply-a16z <subcommand>` directly).
+
+## Workflow
+
+1. **Auto-Ingest (`skills/ingest-context/SKILL.md`):**
+   - Run `npx apply-a16z ingest <repo-path> --website <url> [--csv <metrics.csv>] --json` (or `node scripts/ingest-repo.js`).
+   - Read the company website, CV/resume, existing deck, or prior application if provided.
+   - Check public founder footprint (LinkedIn, GitHub, X, live demo URL).
+   - Present one compact Extraction Card + Gap List.
+2. **Delta-Only Intake & Drafting (`skills/apply/SKILL.md`):**
+   - Skip every question already answered by the repo/site.
+   - Ask only missing deltas: revenue/users (or dated pre-revenue proof), co-founder history/split, required personal form fields (citizenship, university, SF relocation), and 1–2 sharpened probes from `skills/earned-secrets/SKILL.md`.
+   - Enforce exact character limits: One-liner ≤100 chars, Startup Description ≤800 chars, Relevant Experience / Team Description / Traction Notes / Anything Else ≤1000 chars each.
+   - Never use forbidden buzzwords: `passionate`, `leverage`, `game-changing`, `world-class`, `synergy`.
+3. **Evaluate & Cold Read (`skills/eval-answers/SKILL.md` + `agents/reviewer-agent.md`):**
+   - Score strictly with `docs/scoring-rubric.md` (Founder experience 25%, Team description 15%, Startup description 30%, One-liner 10%, Momentum 20%). Every field must be ≥3 to export.
+   - Cross-check against `docs/accepted-vs-rejected.md` (demo-first proof, digital footprint, danger revenue).
+4. **Export, Deck & Video:**
+   - Export canonical state (`./.apply-a16z/state.json`) + review Markdown + plain-text copy-paste sheet (`skills/export-application/SKILL.md`).
+   - Generate 7–10 slide 16:9 HTML/PDF Pitch Deck via `npx apply-a16z deck` (`skills/build-deck/SKILL.md`).
+   - Generate local webcam cue-card studio via `npx apply-a16z video` (`skills/video-studio/SKILL.md`). **Rule:** a16z speedrun FAQ requires founders to speak on camera in their own voice — never generate an AI voice or AI avatar pitch.
+5. **Browser Form Fill (`agents/form-filler.md`):**
+   - If Playwright MCP is installed, fill `speedrun.a16z.com/apply` from `./.apply-a16z/state.json`, upload `./.apply-a16z/pitch-deck.pdf`, and **STOP before Submit**.

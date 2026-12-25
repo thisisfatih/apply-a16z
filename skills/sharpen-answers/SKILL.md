@@ -1,5 +1,5 @@
 ---
-name: Sharpen Answers
+name: sharpen-answers
 description: Activated when a founder asks to improve a specific application answer, or when /score identifies a field scoring below 4/5. Rewrites with annotated before/after and scores the revision.
 version: 0.1.0
 ---

@@ -5,6 +5,26 @@ This project adheres to [Semantic Versioning](https://semver.org) and [Keep a Ch
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-25
+
+### Added
+
+- Auto-discovery pipeline (`skills/ingest-context/SKILL.md` + `scripts/ingest-repo.js`): extracts git shipping velocity, contributors, launch date, stack, README, website copy, drop-in docs, and optional CSV metric exports into `./.apply-a16z/state.json`
+- Delta-only `/apply` flow: accepts `/apply [repo] [website]`, pre-fills 75-85% of the application automatically, and asks only for missing gaps
+- Pitch Deck PDF generator (`/deck`, `skills/build-deck/SKILL.md`, `scripts/generate-deck.js`): clean 7-10 slide 16:9 HTML-to-PDF deck with SVG traction charts, live product screenshot support, structural competition table, bottom-up market sizing, mandatory Team slide, and automated deck audit
+- Local Founder Video Studio (`/video`, `skills/video-studio/SKILL.md`, `scripts/generate-video-studio.js`): zero-dependency browser webcam recorder with lens-level cue cards, co-founder speaker splits, pacing timer, and optional Playwright product-demo B-roll stitching (strictly honoring a16z's own-voice, no-AI-voice policy)
+- Research reference `docs/accepted-vs-rejected.md` synthesizing accepted founder patterns, 7 rejection triggers, partner operational tips (digital footprint hygiene, demo-first rule, danger revenue warning, 9.5h/30m video rule), plus SR007–SR008 updates in `docs/portfolio-patterns.md`
+- Native multi-platform support for **Cursor** (`.cursor-plugin/plugin.json`, `.cursor/rules/apply-a16z.mdc`), **OpenAI Codex** (`plugin.json`, `.codex-plugin/plugin.json`), **Antigravity / `agy`** (`.antigravity-plugin/plugin.json`, root `hooks.json` with `--agy` protojson hooks, `rules/AGENTS.md`), and **GitHub Copilot** (`.github/copilot-instructions.md`, `.github/agents/apply-a16z.agent.md`)
+- Universal one-command installer (`npx apply-a16z install <cursor|codex|agy|copilot|claude|all> [--scope project|user]`) and zero-dependency CLI wrapper (`bin/apply-a16z.js`)
+- Standardized all 9 `skills/*/SKILL.md` frontmatter `name` fields to Agent Skills lowercase kebab-case
+- Automated unit, installer, hook, and CLI smoke tests in `tests/test-scripts.js` plus full cross-manifest version sync validation in `tests/validate-plugin-json.js`
+
+### Fixed
+
+- Session persistence (`hooks/scripts/session-start.js` & `session-end.js`) now reads and syncs `./.apply-a16z/state.json` instead of relying on an unpersisted `CLAUDE_APPLICATION_STATE` env var
+- Wired `reviewer-agent` adversarial cold read into `/apply` Stage 5 before export
+- `/fill` (`agents/form-filler.md`) now loads structured personal/company/traction fields directly from `./.apply-a16z/state.json` and auto-uploads the generated Pitch Deck PDF via Playwright
+
 ## [0.10.0] - 2026-12-25
 
 Versions between 0.1.0 and this one are not recorded here.

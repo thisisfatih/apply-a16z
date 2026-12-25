@@ -1,0 +1,18 @@
+{
+  "apply-a16z-session": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/scripts/session-start.js --agy",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/scripts/session-end.js --agy",
+        "timeout": 10
+      }
+    ]
+  }
+}

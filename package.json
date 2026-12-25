@@ -1,14 +1,17 @@
 {
   "name": "apply-a16z",
-  "version": "0.10.0",
-  "description": "Claude Code plugin — helps founders write a16z speedrun applications",
+  "version": "0.11.0",
+  "description": "Zero-friction a16z speedrun application toolkit — auto-ingest repo & website, delta intake, rubric scoring, pitch deck PDF, local founder video studio, and browser auto-fill",
   "license": "MIT",
   "private": false,
+  "bin": {
+    "apply-a16z": "bin/apply-a16z.js"
+  },
   "scripts": {
-    "lint": "eslint 'hooks/scripts/**/*.js'",
-    "lint:fix": "eslint 'hooks/scripts/**/*.js' --fix",
+    "lint": "eslint 'hooks/scripts/**/*.js' 'scripts/**/*.js' 'bin/**/*.js' 'tests/**/*.js'",
+    "lint:fix": "eslint 'hooks/scripts/**/*.js' 'scripts/**/*.js' 'bin/**/*.js' 'tests/**/*.js' --fix",
     "linkcheck": "find . -name '*.md' -not -path './node_modules/*' -not -path './.playwright-mcp/*' | xargs -I{} markdown-link-check --quiet {}",
-    "test": "node tests/validate-plugin-json.js && node tests/validate-skill-frontmatter.js && node tests/check-examples.js",
+    "test": "node tests/validate-plugin-json.js && node tests/validate-skill-frontmatter.js && node tests/check-examples.js && node tests/test-scripts.js",
     "validate": "npm run lint && npm test && npm run linkcheck"
   },
   "devDependencies": {
