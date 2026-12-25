@@ -1,13 +1,9 @@
 # Application Field Guide
-# Fields last verified: 2026-07-26 via live DOM snapshot of speedrun.a16z.com/apply/form (SR008-era form,
-# founder cleared the email+reCAPTCHA gate and handed control back for automation)
-# SR007 closed May 17, 2026, now in review. SR008 (late Jan–Apr 2027, SF) is the upcoming cohort — this
-# is the live form currently accepting rolling submissions for it.
-#
-# BREAKING CHANGE: limits are CHARACTER-based (live "X / N" counters in the form), not word-based. All
-# "100 words" / "10 words" language from the prior verification (2026-04-26) has been corrected below.
+# DOM last verified: 2026-07-26 (speedrun.a16z.com/apply/form). Limits are CHARACTER-based.
+# Added since, NOT verified in the DOM: optional video upload (announced 2026-10-28).
+# New applications now go to SR009. See a16z-speedrun-criteria.md for cohort status.
 
-The form is shorter than most founders expect. Three sections, brutal character limits. There are no standalone fields for earned secrets, competitors, market size, why now, or video pitch. All narrative depth lives in four tightly-capped text fields + your pitch deck.
+The form is shorter than most founders expect. Three sections, brutal character limits. There are no standalone fields for earned secrets, competitors, market size, or why now. All narrative depth lives in a few tightly-capped text fields + your pitch deck.
 
 **Application writing process endorsed by a16z team:**
 1. Write raw — all thoughts, unfiltered
@@ -18,6 +14,8 @@ The form is shorter than most founders expect. Three sections, brutal character 
 ---
 
 ## Section 1: Team
+
+Reviewers spend most of their time here. Draft it first. Speedrun's advice: "This is not the place to be humble."
 
 ### Full-time or part-time?
 Radio: Full-time / Part-time. If part-time, you're at a disadvantage — acknowledge it and explain the transition plan.
@@ -134,7 +132,7 @@ Logistics fields. Fill accurately.
 
 Use this for: reapplication context ("Since our last application: [specific delta]"), unusual team structure explanations, or anything that doesn't fit elsewhere. Don't pad it — if you don't need it, leave it blank.
 
-**Reapplication note:** 30% of SR005 cohort was previously rejected. If reapplying, use this field to state the delta explicitly: "Applied SR006. Since then: [specific changes — revenue, product, team]." Reapplication is expected and respected.
+**Reapplication note:** 30% of SR005 cohort was previously rejected. A team is not re-reviewed within the same application window. If reapplying, use this field to state the delta explicitly: "Applied SR006. Since then: [specific changes — revenue, product, team]." Reapplication is expected and respected.
 
 ---
 
@@ -142,9 +140,9 @@ Use this for: reapplication context ("Since our last application: [specific delt
 
 ### Pitch Deck (PDF) — Optional but critical
 
-This is the primary narrative vehicle. Everything the 100-word fields can't hold lives here.
+This is the primary narrative vehicle. Everything the character-limited fields can't hold lives here.
 
-**Deck structure (Josh Lu prefers 7 slides, max 15):**
+**Deck structure (7-10 slides, max 15; always include a team slide):**
 1. Problem — specific, with a named customer or stat
 2. User — who exactly, what they currently do instead
 3. Solution — what you built, how it works
@@ -156,6 +154,10 @@ This is the primary narrative vehicle. Everything the 100-word fields can't hold
 **Avoid:** Advisor slides, Harvey Ball competitive matrices (feature checkbox tables), dense text slides, stock photos.
 
 **Deck link must be publicly accessible.** Private links = reviewers skip it.
+
+### Video (optional upload)
+
+Not yet verified in the form. Speedrun says it almost always helps. Founders speak on camera in their own voice, no AI voice. Say who you are and what you are building. Production quality is not judged. Follow any length or format the upload box states.
 
 ### Traction notes (1000 characters, optional) — **Density: full** — numbers first, context in fragments, zero hedging.
 
@@ -185,7 +187,7 @@ Check this section if you have any of these numbers. Leaving it empty when you h
 - $210K ARR in 3 months (Concorda)
 - $201K cARR in 3 months (Cascade)
 
-If below these: don't skip the section. Frame around velocity, customer quality, and depth of conviction.
+These are outliers, not a bar. Traction is not required, and momentum need not be a number. If below these: don't skip the section. Frame around velocity, customer quality, and depth of conviction.
 
 ### Funding History — Fill if raised
 
@@ -209,7 +211,7 @@ Dropdown + freetext. Be specific — name the post, person, or event.
 
 Before submitting each text field, verify:
 - [ ] Contains at least one specific number, name, or date
-- [ ] No forbidden phrases (see `docs/a16z-speedrun-criteria.md`)
+- [ ] No forbidden phrases (see the voice rules in `skills/apply/SKILL.md`)
 - [ ] Answers the question asked, not an easier version
 - [ ] Could not have been written by someone without direct customer contact
 - [ ] One-liner is ≤100 characters (not words — count characters)

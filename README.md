@@ -1,6 +1,6 @@
 # apply-a16z
 
-![version](https://img.shields.io/badge/version-0.9.1-green)
+![version](https://img.shields.io/badge/version-0.10.0-green)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![platform](https://img.shields.io/badge/platform-Claude%20Code-blue)
 
@@ -48,15 +48,17 @@ claude plugin install playwright@anthropic
 
 ## How the scoring works
 
-Every field is scored 1-5 on the rubric in `docs/scoring-rubric.md`. Fields are weighted by their a16z priority:
+Each form field is scored 1-5 against `docs/scoring-rubric.md`, checked against its character limit, and weighted:
 
-- Team / Why us: 25%
-- Problem + Solution: 25%
-- Traction: 20%
-- Business model: 15%
-- Why now + Competition: 15%
+- Founder experience: 25%
+- Team description: 15%
+- Startup description: 30%
+- One-liner: 10%
+- Momentum (traction, numeric or not): 20%
 
-Overall score maps to a verdict: **Submit now** (85+), **Sharpen first** (70-84), **Major revision** (55-69), or **Rethink framing** (<55).
+Overall score maps to a verdict: **Submit now** (85+), **Sharpen first** (70-84), **Major revision** (55-69), or **Rethink framing** (<55). Any field below 3 blocks export.
+
+Criteria checked against speedrun's public guidance on 2026-12-25. New applications currently go to SR009; no SR009 deadline is published yet.
 
 ---
 
@@ -70,7 +72,7 @@ apply-a16z is built around extracting that specificity. The intake questions are
 
 ## Sample output
 
-See `examples/sample-application/` for a full annotated application (fictional company, score: 92/100) and a sample coach session showing the intake and sharpening loop.
+See `examples/sample-application/` for a full annotated application (fictional company, score: 91/100), a pre-revenue one, and a sample coach session showing the intake and sharpening loop.
 
 ---
 

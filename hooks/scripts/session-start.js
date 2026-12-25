@@ -21,7 +21,7 @@ if (fs.existsSync(PROGRESS_FILE)) {
   const lastSaved = new Date(progress.savedAt).toLocaleString();
   process.stdout.write(
     `[apply-a16z] Resumed application in progress (last saved: ${lastSaved}). ` +
-    `Completed fields: ${progress.completedFields?.length ?? 0} / ${progress.totalFields ?? 20}. ` +
+    `Completed fields: ${progress.completedFields?.length ?? 0} / ${progress.totalFields ?? 5}. ` +
     `Run /apply to continue or /score to evaluate current draft.\n`
   );
 } else {

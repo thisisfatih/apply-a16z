@@ -25,9 +25,9 @@ agents/
 
 skills/
   apply/                    MASTER ORCHESTRATOR — runs full 5-stage pipeline
-  pitch-narrative/          story architecture + earned-secrets → narrative framing + video script
+  pitch-narrative/          story architecture + earned-secrets → narrative framing + video talking points
   earned-secrets/           Socratic interview → insight taxonomy → moat statement
-  eval-answers/             5-dimension weighted scoring → export gate
+  eval-answers/             per-field weighted scoring → export gate
   export-application/       3-format export (MD review, TXT copy-paste, JSON version record)
   sharpen-answers/          single-field rewrite with before/after scoring
 

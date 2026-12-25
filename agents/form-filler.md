@@ -197,7 +197,9 @@ still not optional — a16z can change the form again without notice.**
 ---
 
 **Fields that do NOT exist** (don't attempt to fill):
-- Earned secret, market insight, why now, competitors, TAM, business model, video pitch
+- Earned secret, market insight, why now, competitors, TAM, business model
+
+**Video upload** (optional, announced 2026-10-28, not in the verified map): never generate or upload a video. If the form shows the upload, tell the founder to add their own recording.
 
 For any discovered field not in this map: flag as `[UNMAPPED FIELD]` and show the label to the founder before proceeding.
 
@@ -268,7 +270,7 @@ In case any field needs re-entry after review.
 [FIELD: One-liner]
 [answer text]
 
-[FIELD: Company description]
+[FIELD: Startup Description]
 [answer text]
 
 ... (all fields)

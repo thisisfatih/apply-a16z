@@ -1,6 +1,6 @@
 ---
 name: Pitch Narrative
-description: Crafts the founder's pitch narrative and earned-secrets framing for the a16z speedrun application. Invoked when drafting the "why you, why now" story, the founder's unique insight, the video pitch script, or any narrative-heavy application fields. Runs a Socratic interview to surface the real story, then structures it into a16z-resonant framing.
+description: Crafts the founder's pitch narrative and earned-secrets framing for the a16z speedrun application. Invoked when drafting the "why you, why now" story, the founder's unique insight, the video talking points, or any narrative-heavy application fields. Runs a Socratic interview to surface the real story, then structures it into a16z-resonant framing.
 version: 1.0.0
 ---
 
@@ -210,43 +210,31 @@ After locking the narrative architecture, produce a SCQA-structured company desc
 If revenue exists: `[Company] [does X for who] — $[ARR] in [timeframe].`
 If pre-revenue: `[Company] [does X for who] — [strongest validation signal].`
 
-Length target: 3–5 sentences for the full description. "No essays" is the official guidance.
+Hard limits: one-liner 100 characters, description 800 characters. "No essays" is the official guidance.
 
 ---
 
-## Phase 4 — Video Pitch Script (15-minute pitch prep)
+## Phase 4 — Video Talking Points
 
-For the video pitch field, produce a verbal script using this exact structure. Designed for a 2–3 minute spoken format.
+The form has an optional video upload. Speedrun says it almost always helps. No length or format is published, so tell the founder to follow whatever the upload box states.
 
-**Script template:**
+Rules:
+- Founders speak on camera in their own voice. Never suggest AI voice or AI avatars.
+- Talking points, not a script. A read script sounds rehearsed.
+- Production quality is not judged. A phone is fine.
+- Reviewers look for who is on the team, progress so far, storytelling and communication.
+
+Produce five bullets, founder's words, in this order:
 
 ```
-[Opening — 1 sentence, the problem as a lived experience]
-"[Specific scenario that the target user recognizes immediately]."
-
-[The insight — 2 sentences]
-"What we learned is [earned secret]. [Why that matters / what it unlocks]."
-
-[What we built — 2 sentences]
-"[Product name] [specific capability]. [How it works at the level that proves technical credibility without being a spec sheet]."
-
-[Traction — 2 sentences, numbers only]
-"[Metric 1]. [Metric 2 or growth rate]."
-
-[Team — 2 sentences]
-"[Founder 1] [specific prior proof]. [Founder 2] [specific prior proof]."
-
-[The ask — 2 sentences]
-"We're raising [amount/stage] to [specific use of capital]. [What milestone that unlocks]."
-
-[Close — 1 sentence, the world-changing statement]
-"[The future state that becomes possible if this works]."
+1. Who we are — the outlier thing each founder did
+2. What we are building, for whom
+3. What we know that others don't
+4. What happened since we started, with dates
+5. Why we will not stop
 ```
 
-After producing the script, flag:
-- Any sentence over 20 words (needs shortening for verbal delivery)
-- Any claim without evidence in the intake data (needs founder to fill in)
-- Filler phrases to cut
+If two founders, assign bullets so both speak. Flag any claim missing from intake data.
 
 ---
 
@@ -272,7 +260,7 @@ When reviewing narrative drafts, check for these and rewrite:
 Deliver narrative in this order:
 1. Earned secret statement (3 sentences, approved by founder)
 2. Narrative architecture (four layers, each clearly labeled)
-3. Video pitch script (verbal, under 250 words)
+3. Video talking points (five bullets)
 4. Field-specific narrative snippets for each "story" field in the application
 
 Every output section ends with: `[NEEDS FOUNDER REVIEW — flag any factual errors]`

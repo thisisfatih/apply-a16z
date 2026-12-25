@@ -41,3 +41,6 @@
 [!!] 2026-07-26 18:09 : gap: SR008 form fields NOT re-verified — live form still email+reCAPTCHA gated, automation can't pass it. Flagged in field-guide.md, a16z-speedrun-fields.md, form-filler.md — need founder paste or manual DOM snapshot before next application — @fatih
 2026-07-26 18:09 : no change — Big Ideas 2026 list, review team, scoring rubric, forbidden phrases all still current, don't touch — @fatih
 2026-07-26 18:15 : fix: correct application field limits from word-based to character-based — @fatih
+2026-12-25 : SR009 refresh on feat/sr009-refresh — one rubric, team-first (docs/adr/0001). Supersedes "don't touch rubric" + "SR008 upcoming" — @fatih
+2026-12-25 : RFS source = "a16z Team Requests for Startups" inside speedrun.substack.com/p/sr007-apps-wrapped (2026-05-19); Big Ideas 2027 2026-12-16 — @fatih
+[!!] 2026-12-25 : gap: optional video field not verified in live form; progress persistence broken (nothing sets CLAUDE_APPLICATION_STATE) — @fatih

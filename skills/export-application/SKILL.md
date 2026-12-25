@@ -6,7 +6,7 @@ version: 1.0.0
 
 # Export Application
 
-Produce the final export after all answers are approved and scored >= 6.0.
+Produce the final export after all answers are approved and every scored field is 3 or higher.
 
 ---
 
@@ -16,13 +16,13 @@ Structure:
 ```markdown
 # a16z Speedrun Application — [Company Name]
 Generated: [date]
-Eval score: [average score across all fields]
+Eval score: [overall]/100
 
 ---
 
 ## [Field name]
 **Character limit:** [limit if known]
-**Score:** [X.X/10]
+**Score:** [n]/5
 
 [Answer text]
 
@@ -57,7 +57,7 @@ For tracking across application iterations:
   "company": "[name]",
   "generated": "[ISO date]",
   "version": 1,
-  "eval_average": [score],
+  "eval_overall": [0-100],
   "fields": [
     {
       "field": "[field name]",
@@ -89,8 +89,8 @@ BEFORE YOU SUBMIT:
   [ ] Read every answer out loud. Fix anything that sounds like marketing copy.
   [ ] Verify every number is accurate. Do not submit estimates as facts.
   [ ] Check character limits on each field against the live form.
-  [ ] Have one other person read the "why you" and "what's your insight" fields.
-  [ ] Record your video pitch AFTER reading the script 3+ times. Cut anything that sounds rehearsed.
+  [ ] Have one other person read the founder experience and startup description.
+  [ ] Record the optional video: founders on camera, own voice, talking points not script.
 
 a16z reviews on a rolling basis. Submit now — do not wait for the "perfect" version.
 ```

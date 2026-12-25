@@ -10,14 +10,15 @@ Accept input as:
 - Pasted answers (founder pastes their existing draft)
 - File path to a previously exported `a16z-application-*.md`
 
-Run the full eval-answers scoring protocol:
-- Five dimensions per field (specificity, velocity, earned secret, team proof, voice)
-- Weighted composite score per field
-- Summary table + detailed breakdown for any field < 7.5
-- Revised draft for any field < 7.0
+Run the eval-answers protocol against `${CLAUDE_PLUGIN_ROOT}/docs/scoring-rubric.md`:
+- Each form field scored 1-5, weighted to 0-100
+- Character limits checked
+- Revised draft for any field below 4
+- Deck and video checklist
+- `vc-critic` agent pass for the fatal flaw
 
-After scoring, display the export gate status:
-- All fields >= 6.0: offer to run `/apply` export stage
-- Any field < 6.0: block export, list required fixes
+Then show the export gate:
+- All fields 3 or higher: offer to run `/apply` export stage
+- Any field below 3: block export, list required fixes
 
-Offer to run `/sharpen` on the lowest-scoring field immediately.
+Offer to run `/sharpen` on the lowest-scoring field.
